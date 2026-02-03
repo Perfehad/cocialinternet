@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MiniSocial X</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="logoMark">MS</div>
+        <div class="logoText">MiniSocial</div>
+      </div>
+
+      <div class="meCard" id="meCard">
+        <div class="avatar" id="meAvatar">?</div>
+        <div class="meInfo">
+          <div class="meName" id="meName">Гость</div>
+          <div class="meUser" id="meUser">@guest</div>
+        </div>
+      </div>
+
+      <nav class="menu">
+        <button class="mBtn active" id="navFeed">🏠 Лента</button>
+        <button class="mBtn" id="navExplore">✨ Обзор</button>
+        <button class="mBtn" id="navProfile">👤 Профиль</button>
+        <button class="mBtn" id="navFollowing">➕ Подписки</button>
+      </nav>
+
+      <div class="sideActions">
+        <button class="btn primary" id="btnOpenComposer">＋ Создать</button>
+        <button class="btn danger hidden" id="btnLogout">Выйти</button>
+      </div>
+
+      <div class="sideHint">
+        Демо без сервера — данные в браузере (localStorage).
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <!-- AUTH -->
+      <section id="authView" class="panel">
+        <h1>Вход / Регистрация</h1>
+        <div class="authGrid">
+          <div class="card">
+            <h2>Вход</h2>
+            <form id="loginForm" class="form">
+              <label>Логин<input id="loginUsername" required autocomplete="username"/></label>
+              <label>Пароль<input id="loginPassword" required type="password" autocomplete="current-password"/></label>
+              <button class="btn primary" type="submit">Войти</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h2>Регистрация</h2>
+            <form id="registerForm" class="form">
+              <label>Имя<input id="regName" required/></label>
+              <label>Логин<input id="regUsername" required/></label>
+              <label>Пароль<input id="regPassword" required type="password" minlength="4"/></label>
+              <button class="btn" type="submit">Создать аккаунт</button>
+              <label>Аватар
+  <input id="regAvatar" type="file" accept="image/*" />
+</label>
+<div class="avatar">${aAvatar}</div>
+
+<div class="avatarPreviewWrap">
+  <div class="avatarPreview" id="avatarPreview">?</div>
+  <div class="muted small">Выбери фото (лучше до 1MB)</div>
+</div>
+
+            </form>
+          </div>
+        </div>
+
+        <div class="note">
+          ⚠️ Фото ок. Видео — лучше маленькие файлы, иначе localStorage переполнится.
+        </div>
+      </section>
+
+      <!-- FEED -->
+      <section id="feedView" class="panel hidden">
+        <div class="topRow">
+          <h1>Лента</h1>
+          <div class="chips">
+            <button class="chip active" id="chipFollowing">Подписки</button>
+            <button class="chip" id="chipAll">Все</button>
+          </div>
+        </div>
+        <div id="feed" class="feed"></div>
+      </section>
+
+      <!-- EXPLORE -->
+      <section id="exploreView" class="panel hidden">
+        <div class="topRow">
+          <h1>Обзор</h1>
+          <input id="searchUsers" class="search" placeholder="Найти пользователя по @логину" />
+        </div>
+        <div id="exploreList" class="list"></div>
+      </section>
+
+      <!-- PROFILE -->
+      <section id="profileView" class="panel hidden">
+        <div class="profileHeader card">
+          <div class="avatar big" id="profileAvatar">?</div>
+          <div class="pInfo">
+            <div class="pName" id="profileName">—</div>
+            <div class="pUser" id="profileUser">@—</div>
+            <div class="pStats" id="profileStats">—</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Мои посты</h2>
+          <div id="myPosts" class="feed"></div>
+        </div>
+      </section>
+
+      <!-- FOLLOWING -->
+      <section id="followingView" class="panel hidden">
+        <div class="topRow">
+          <h1>Подписки</h1>
+        </div>
+        <div class="card">
+          <h2>Кого я читаю</h2>
+          <div id="followingList" class="list"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- RIGHT PANEL -->
+    <aside class="right">
+      <div class="card">
+        <h2>Рекомендации</h2>
+        <div id="suggestions" class="list compact"></div>
+      </div>
+      <div class="card">
+        <h2>Тренды</h2>
+        <div class="muted">#новости #учёба #код #музыка</div>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- COMPOSER MODAL -->
+  <div class="modal hidden" id="composerModal">
+    <div class="modalCard">
+      <div class="modalHead">
+        <div class="modalTitle">Создать пост</div>
+        <button class="iconBtn" id="btnCloseComposer">✕</button>
+      </div>
+
+      <form id="postForm" class="form">
+        <label>Текст
+          <textarea id="postText" rows="4" maxlength="700" placeholder="Что нового?" required></textarea>
+        </label>
+
+        <div class="row">
+          <label class="fileBtn">
+            📷 Фото / 🎬 Видео
+            <input id="postMedia" type="file" accept="image/*,video/*" multiple />
+          </label>
+          <div class="muted small">*В демо лучше 1–2 файла и маленький размер</div>
+        </div>
+
+        <div id="mediaPreview" class="mediaGrid"></div>
+
+        <div class="row rightAlign">
+          <button class="btn" type="button" id="btnClearMedia">Очистить</button>
+          <button class="btn primary" type="submit">Опубликовать</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
